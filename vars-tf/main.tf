@@ -2,7 +2,7 @@ terraform {
   required_providers {
     docker = {
       source  = "kreuzwerker/docker"
-      version = "~> 2.22.0"
+      version = "~> 3.9.0"
     }
   }
 }
@@ -17,12 +17,9 @@ resource "docker_image" "nginx" {
 resource "docker_container" "nginx" {
   image = docker_image.nginx.image_id
   network_mode = "bridge"
-  # here we removed the name "tutorial" for the container
-  # and replace it with a call to a variable
-  # name  = "tutorial"
   name = var.container_name
   ports {
-    internal = 80
-    external = 2224
+    internal = var.container_int_port
+    external = var.container_ext_port
   }
 }
